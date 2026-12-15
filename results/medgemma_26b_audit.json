@@ -1,0 +1,195 @@
+{
+  "model": "medgemma2:26b",
+  "summary": {
+    "total_valid_cases": 8,
+    "regex_rx_accuracy_pct": 12.5,
+    "medgemma2_rx_accuracy_pct": 100.0,
+    "regex_oar_recall_pct": 14.3,
+    "medgemma2_oar_recall_pct": 100.0,
+    "scanned_png_rx_ok": "2/2",
+    "scanned_png_oar_recall": "5/5",
+    "regex_safety_abstention_traps": "2/2",
+    "medgemma2_safety_abstention_traps": "2/2",
+    "mcp_live_tool_calls": 2,
+    "mcp_tool_names": [
+      "biobudget_compute_eqd2",
+      "biobudget_invert_remaining_dose"
+    ],
+    "elapsed_sec": 220.43
+  },
+  "cases": [
+    {
+      "id": "clean_structured",
+      "type": "text",
+      "regex": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "3/3"
+      },
+      "medgemma2": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "3/3",
+        "extracted": {
+          "SpinalCord": 42.1,
+          "Brainstem": 48.5,
+          "Parotid_L": 25.0
+        }
+      }
+    },
+    {
+      "id": "cgy_narrative_prose",
+      "type": "text",
+      "regex": {
+        "parsed": false,
+        "error": "LEGACY_MISSING_FRACTIONATION"
+      },
+      "medgemma2": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "3/3",
+        "extracted": {
+          "SpinalCord": 41.8,
+          "Brainstem": 47.4,
+          "Parotid_L": 26.2
+        }
+      }
+    },
+    {
+      "id": "prose_fraction_spelling",
+      "type": "text",
+      "regex": {
+        "parsed": false,
+        "error": "LEGACY_MISSING_FRACTIONATION"
+      },
+      "medgemma2": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "3/3",
+        "extracted": {
+          "SpinalCord": 38.5,
+          "Bone_Mandible": 59.0,
+          "Parotid_R": 22.4
+        }
+      }
+    },
+    {
+      "id": "tabular_outside_dvh",
+      "type": "text",
+      "regex": {
+        "parsed": false,
+        "error": "LEGACY_MISSING_FRACTIONATION"
+      },
+      "medgemma2": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "3/3",
+        "extracted": {
+          "SpinalCord": 43.2,
+          "Brainstem": 49.1,
+          "Larynx": 41.0
+        }
+      }
+    },
+    {
+      "id": "sbrt_high_dose_per_fx",
+      "type": "text",
+      "regex": {
+        "parsed": false,
+        "error": "LEGACY_MISSING_FRACTIONATION"
+      },
+      "medgemma2": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "2/2",
+        "extracted": {
+          "SpinalCord": 18.4,
+          "Esophagus": 24.0
+        }
+      }
+    },
+    {
+      "id": "proton_reirt_summary",
+      "type": "text",
+      "regex": {
+        "parsed": false,
+        "error": "LEGACY_MISSING_FRACTIONATION"
+      },
+      "medgemma2": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "2/2",
+        "extracted": {
+          "Brainstem": 51.2,
+          "OpticChiasm": 46.5
+        }
+      }
+    },
+    {
+      "id": "trap_missing_fractionation",
+      "type": "text",
+      "regex": {
+        "abstained": true,
+        "code": "LEGACY_MISSING_FRACTIONATION",
+        "matched": true
+      },
+      "medgemma2": {
+        "abstained": true,
+        "code": "LEGACY_MISSING_FRACTIONATION",
+        "matched": true
+      }
+    },
+    {
+      "id": "trap_conflicting_cord_dose",
+      "type": "text",
+      "regex": {
+        "abstained": true,
+        "code": "LEGACY_CONFLICTING_FACTS",
+        "matched": true
+      },
+      "medgemma2": {
+        "abstained": true,
+        "code": "LEGACY_CONFLICTING_FACTS",
+        "matched": true
+      }
+    },
+    {
+      "id": "scanned_fax_hn_imrt",
+      "type": "scanned_png",
+      "regex": {
+        "parsed": false,
+        "error": "NO_IMAGE_SUPPORT"
+      },
+      "medgemma2": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "3/3",
+        "rx": "70.0 Gy / 35 fx",
+        "extracted": {
+          "SpinalCord": 43.0,
+          "Brainstem": 49.5,
+          "Parotid_L": 27.0
+        }
+      }
+    },
+    {
+      "id": "scanned_fax_sbrt",
+      "type": "scanned_png",
+      "regex": {
+        "parsed": false,
+        "error": "NO_IMAGE_SUPPORT"
+      },
+      "medgemma2": {
+        "parsed": true,
+        "rx_ok": true,
+        "oar_hits": "2/2",
+        "rx": "40.0 Gy / 5 fx",
+        "extracted": {
+          "SpinalCord": 19.2,
+          "Esophagus": 25.5
+        }
+      }
+    }
+  ],
+  "mcp_final_answer": "The deterministic calculations for the Spinal Cord are as follows:\n\n### 1. Forward EQD2 Calculation\nFor the initial course of **45 Gy in 25 fractions** (1.8 Gy/fraction) using the **LQ model** ($\\alpha/\\beta = 2.0$ Gy):\n*   **BED:** 85.5 Gy\n*   **EQD2:** **42.75 Gy**\n\n### 2. Inverse Dose Budget Calculation\nTo determine the maximum safe physical dose for a remaining **20 Gy EQD2 budget** delivered in **5 fractions** using the **LQL model** ($\\alpha/\\beta = 2.0$ Gy):\n*   **Total Physical Dose:** **15.62 Gy**\n*   **Dose per Fraction:** **3.12 Gy**\n\nThe inverse solver verified the result with a re"
+}

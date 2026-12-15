@@ -290,6 +290,26 @@ reirt-biobudget/
 
 ---
 
+## Local MedGemma 2 Multimodal Legacy-Summary Parser & Zero-PHI MCP Driver
+
+`reirt_biobudget.medgemma_adapter` combines local [MedGemma 2](https://developers.google.com/health-ai-developer-foundations/medgemma) (via Ollama, zero extra pip dependencies) with `reirt-biobudget`'s deterministic physics safety kernel:
+
+- **`parse_legacy_summary_with_medgemma`**: extracts prior-course prescriptions and AAPM TG-263 OAR DVH facts from unstructured outside-hospital consult prose, mixed cGy/Gy narrative, tabular summaries, **and scanned faxed PNG summary sheets**, while enforcing the exact same hard `AbstentionError` gates (`LEGACY_MISSING_FRACTIONATION`, `LEGACY_CONFLICTING_FACTS`, `LEGACY_UNPHYSICAL_DVH_CONSTRAINT`).
+- **`run_medgemma_mcp_session`**: connects local MedGemma 2 native tool calling directly to `TOOL_SCHEMAS` + `dispatch_tool` (`biobudget_compute_eqd2`, `biobudget_invert_remaining_dose`, etc.) so EQD2 and remaining physical dose are always computed by the deterministic physics engine.
+
+**Verified 3-way gain audit** (`scripts/audit_medgemma_gain.py`; logged in `results/medgemma_e4b_audit.json` & `results/medgemma_26b_audit.json`):
+- *Computational config*: Local **MedGemma 2 E4B** (`ollama pull medgemma2`, Apple Silicon 16 GB unified memory, `temperature=0.0`, `think=False` for JSON / `think=True` for MCP tools); GPU **MedGemma 2 26B MoE** (`ollama pull medgemma2:26b`, NVIDIA Tesla T4 15 GB VRAM with `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q4_0`, `num_ctx=2048–4096`, `temperature=0.0`).
+
+| Benchmark Task | Regex Baseline | MedGemma 2 E4B (Local) | MedGemma 2 26B MoE (Colab T4) |
+| :--- | :---: | :---: | :---: |
+| **Prescription & Fractionation Accuracy (8 valid cases: 6 text + 2 fax PNG)** | `12.5%` (`1/8`) | **`100.0%` (`8/8`)** | **`100.0%` (`8/8`)** |
+| **TG-263 OAR Constraint Recall (21 OARs total)** | `14.3%` (`3/21`) | **`100.0%` (`21/21`)** | **`100.0%` (`21/21`)** |
+| **Scanned Fax PNG Sheets (2 sheets, 5 OARs)** | `0/2` (`No image support`) | **`2/2` Rx · `5/5` OARs** | **`2/2` Rx · `5/5` OARs** |
+| **Hard Safety Abstention Traps (missing fx / conflicting cord dose)** | `2/2` (`100%`) | **`2/2` (`100%`)** | **`2/2` (`100%`)** |
+| **Live Native MCP Tool Calling (`EQD2` + `Inverse Budget`)** | N/A | Both tools called (`4` calls) | **Exact 1-shot (`2` calls: `42.75 Gy` / `15.62 Gy`)** |
+
+---
+
 ## Verification, Audit & Citations
 
 - **Formal Mathematical Specification:** [`docs/ENGINE_SPECIFICATION.md`](docs/ENGINE_SPECIFICATION.md)
