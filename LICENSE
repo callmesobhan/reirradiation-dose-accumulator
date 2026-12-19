@@ -3,7 +3,7 @@ NON-COMMERCIAL ACADEMIC RESEARCH AND PERSONAL USE LICENSE (v1.0)
 
 Copyright (c) 2026 Sobhan (GitHub: callmesobhan). All rights reserved.
 
-This license governs use of the `reirt-biobudget` software, source code,
+This license governs use of the `reirradiation-dose-accumulator` software, source code,
 mathematical engines, agent harnesses, documentation, and original figures
 (collectively, the "Software").
 
@@ -21,7 +21,7 @@ mathematical engines, agent harnesses, documentation, and original figures
    academic publication, preprint, thesis, conference presentation, technical
    report, or public non-commercial repository, you MUST:
      (a) Retain this license file and all copyright notices in full;
-     (b) Cite the `reirt-biobudget` repository as specified in `CITATION.cff`; and
+     (b) Cite the `reirradiation-dose-accumulator` repository as specified in `CITATION.cff`; and
      (c) Cite all underlying third-party benchmark datasets (including OpenKBP,
          Babier et al., Medical Physics 2021;48(9):5549-5561,
          DOI: 10.1002/mp.14845) as documented in `DATA_SOURCES_AND_CITATIONS.md`.
@@ -60,7 +60,7 @@ mathematical engines, agent harnesses, documentation, and original figures
    `data/openkbp/UPSTREAM_LICENSE_OPENKBP.txt`).
 
 6. RESEARCH & CLINICAL SAFETY DISCLAIMER — NOT A MEDICAL DEVICE
-   `reirt-biobudget` is academic research and educational medical physics
+   `reirradiation-dose-accumulator` is academic research and educational medical physics
    software. IT IS NOT A MEDICAL DEVICE and has not been cleared, certified, or
    approved by the FDA, CE/MDR, or any regulatory authority for clinical
    diagnosis, treatment planning, or patient dose decision-making. Any clinical

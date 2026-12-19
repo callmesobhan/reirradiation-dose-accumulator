@@ -28,15 +28,15 @@
 
 > [!CAUTION]
 > **Research & Educational Software — NOT A MEDICAL DEVICE.**
-> `reirt-biobudget` has not been cleared or approved by the FDA, CE/MDR, or any regulatory authority for clinical diagnosis, treatment planning, or patient dose decision-making. Every clinical re-irradiation decision requires clinically commissioned software and sign-off by qualified radiation oncologists and board-certified medical physicists.
+> `reirradiation-dose-accumulator` has not been cleared or approved by the FDA, CE/MDR, or any regulatory authority for clinical diagnosis, treatment planning, or patient dose decision-making. Every clinical re-irradiation decision requires clinically commissioned software and sign-off by qualified radiation oncologists and board-certified medical physicists.
 
 ---
 
-## Why `reirt-biobudget`?
+## Why `reirradiation-dose-accumulator`?
 
 Multi-course re-irradiation sits at the highest-risk intersection of modern radiotherapy (**ESTRO/EORTC 2022 consensus**). Existing clinical workarounds—naive rigid addition or single-point Excel EQD2 calculators—miss three dominant sources of error: **3D deformable image registration (DIR) uncertainty**, **multi-regime radiobiology** (SBRT high-dose LQL, protracted/BID incomplete repair, distal-edge variable proton RBE), and **voxel-wise remaining safe physical dose headroom**.
 
-Consumer AI chat interfaces cannot solve this problem reliably: they cannot ingest 3D volumetric DICOM-RT grids, they violate coordinate/unit invariants, and they hallucinate biological equivalence formulas. **`reirt-biobudget` separates deterministic physical ground truth from agentic clinical reasoning**: the compiled/vectorized physics engine owns every number and invariant, while the **Frontier Agent Harness** orchestrates adversarial assumption sweeps, schedule co-design, and ESTRO/EORTC dossier auditing via typed **MCP** contracts.
+Consumer AI chat interfaces cannot solve this problem reliably: they cannot ingest 3D volumetric DICOM-RT grids, they violate coordinate/unit invariants, and they hallucinate biological equivalence formulas. **`reirradiation-dose-accumulator` separates deterministic physical ground truth from agentic clinical reasoning**: the compiled/vectorized physics engine owns every number and invariant, while the **Frontier Agent Harness** orchestrates adversarial assumption sweeps, schedule co-design, and ESTRO/EORTC dossier auditing via typed **MCP** contracts.
 
 ---
 
@@ -210,13 +210,13 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 <details>
 <summary><b>1. Connect a Frontier AI Agent via MCP (Antigravity, Claude, Gemini CLI, Codex)</b></summary>
 
-Add `reirt-biobudget` to your MCP client configuration to expose 5 deterministic, provenance-gated physics tools (`biobudget_lookup_tg263_oar`, `biobudget_compute_eqd2`, `biobudget_invert_remaining_dose`, `biobudget_compute_recovery_credit`, `biobudget_run_openkbp_investigation`):
+Add `reirradiation-dose-accumulator` to your MCP client configuration to expose 5 deterministic, provenance-gated physics tools (`biobudget_lookup_tg263_oar`, `biobudget_compute_eqd2`, `biobudget_invert_remaining_dose`, `biobudget_compute_recovery_credit`, `biobudget_run_openkbp_investigation`):
 
 ```json
 {
   "mcpServers": {
-    "reirt-biobudget": {
-      "command": "/absolute/path/to/reirt-biobudget/.venv/bin/reirt-biobudget",
+    "reirradiation-dose-accumulator": {
+      "command": "/absolute/path/to/reirradiation-dose-accumulator/.venv/bin/reirt-biobudget",
       "args": ["mcp"]
     }
   }
@@ -265,7 +265,7 @@ remaining_ceiling_3d_gy = output.remaining_physical_p95_map.data
 <summary><b>3. Repository Layout</b></summary>
 
 ```text
-reirt-biobudget/
+reirradiation-dose-accumulator/
 ├── src/reirt_biobudget/
 │   ├── ir.py                      # Typed Pydantic Physics IR & Volume3D containers
 │   ├── ontology.py                # AAPM TG-263 normalizer & sourced clinical constraints
