@@ -1,6 +1,6 @@
 <div align="center">
 
-# `reirt-biobudget`
+# Re-Irradiation Dose Accumulator
 
 ### 3D Deformable Biophysical Dose-Accumulation, DIR-Uncertainty Envelope & Inverse Remaining-Budget Engine with Frontier Agent Harness
 
@@ -175,8 +175,8 @@ All figures are rendered at **300 DPI** (PNG + vector PDF) in radiological orien
 
 ```bash
 # 1. Clone and create Python 3.12 environment
-git clone https://github.com/callmesobhan/reirt-biobudget.git
-cd reirt-biobudget
+git clone https://github.com/callmesobhan/reirradiation-dose-accumulator.git
+cd reirradiation-dose-accumulator
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"
 
